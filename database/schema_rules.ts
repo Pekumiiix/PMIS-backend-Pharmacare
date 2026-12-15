@@ -11,5 +11,19 @@ export default {
         },
       },
     },
+    audit_trials: {
+      columns: {
+        category: {
+          decorators: [{ name: '@column' }],
+          tsType: 'AuditCategory',
+          imports: [{ source: '#enums/audit_category', typeImports: ['AuditCategory'] }],
+        },
+        action: {
+          decorators: [{ name: '@column' }],
+          tsType: 'AuditAction',
+          imports: [{ source: '#enums/audit_action', typeImports: ['AuditAction'] }],
+        },
+      },
+    },
   },
 } satisfies SchemaRules

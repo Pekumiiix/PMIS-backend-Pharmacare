@@ -86,6 +86,19 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/profile_controller').default['resetPassword']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'audit.export': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/audit-trail/export'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/audit_controller').default['export']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/audit_controller').default['export']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/audit_controller').default['export']>>>
+    }
+  }
 }
 
 export namespace Route {

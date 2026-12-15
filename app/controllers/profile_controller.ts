@@ -2,53 +2,84 @@ import User from '#models/user'
 import UserTransformer from '#transformers/user_transformer'
 import { resetPasswordValidator, updateProfileValidator } from '#validators/profile'
 import type { HttpContext } from '@adonisjs/core/http'
-
+import db from '@adonisjs/lucid/services/db'
 export default class ProfileController {
-  async resetPassword({ auth, request, params }: HttpContext) {
+  async resetPassword({ auth, request, params, response }: HttpContext) {
     const user = auth.user!
     const userId = params.id
 
     if (user.id === userId) {
-      return {
+      return response.badRequest({
         message: "Sorry, you can't reset your own password",
-      }
+      })
     }
 
-    const { newPassword } = await request.validateUsing(resetPasswordValidator)
+    const { newPassword, signUserOut } = await request.validateUsing(resetPasswordValidator)
 
     const userToReset = await User.findOrFail(userId)
 
-    userToReset.password = newPassword
+    await db.transaction(async (trx) => {
+      userToReset.useTransaction(trx)
+      userToReset.password = newPassword
+      await userToReset.save()
 
-    await userToReset.save()
+      await user.related('auditTrials').create(
+        {
+          action: 'password_reset',
+          details: `${userToReset.username} (${userToReset.role})${signUserOut ? ' · signed out' : ''}`,
+          category: 'user',
+        },
+        { client: trx }
+      )
 
-    return {
+      if (signUserOut) {
+        await trx.from('auth_access_tokens').where('tokenable_id', userToReset.id).delete()
+      }
+    })
+
+    return response.ok({
       message: 'Password reset successfully',
-    }
+    })
   }
 
-  async update({ auth, request, serialize, params }: HttpContext) {
+  async update({ auth, request, serialize, params, response }: HttpContext) {
     const user = auth.user!
     const userId = params.id
 
     if (user.id === userId) {
-      return {
+      return response.badRequest({
         message: "Sorry, you can't update your own account",
-      }
+      })
     }
 
     const { isActive } = await request.validateUsing(updateProfileValidator)
 
     const userToUpdate = await User.findOrFail(userId)
 
-    userToUpdate.isActive = isActive
+    await db.transaction(async (trx) => {
+      userToUpdate.useTransaction(trx)
+      userToUpdate.isActive = isActive
 
-    await userToUpdate.save()
+      await userToUpdate.save()
+
+      await user.related('auditTrials').create(
+        {
+          action: isActive ? 'user_activated' : 'user_deactivated',
+          details: `User ${userToUpdate.username} (${userToUpdate.role})`,
+          category: 'user',
+        },
+        { client: trx }
+      )
+
+      if (!isActive) {
+        await trx.from('auth_access_tokens').where('tokenable_id', userToUpdate.id).delete()
+      }
+    })
 
     return serialize(UserTransformer.transform(userToUpdate).useVariant('forDetailedView'))
   }
 
-  async destroy({ auth, params }: HttpContext) {
+  async destroy({ auth, params, response }: HttpContext) {
     const user = auth.user!
 
     const userId = params.id
@@ -61,10 +92,22 @@ export default class ProfileController {
 
     const userToDelete = await User.findOrFail(userId)
 
-    await userToDelete.delete()
+    await db.transaction(async (trx) => {
+      userToDelete.useTransaction(trx)
+      await userToDelete.delete()
 
-    return {
-      message: 'Account deleted successfully',
-    }
+      await user.related('auditTrials').create(
+        {
+          action: 'user_deleted',
+          details: `User ${userToDelete.username} (${userToDelete.role})`,
+          category: 'user',
+        },
+        { client: trx }
+      )
+    })
+
+    return response.ok({
+      message: 'User deleted successfully',
+    })
   }
 }

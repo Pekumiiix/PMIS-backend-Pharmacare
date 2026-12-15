@@ -9,9 +9,9 @@ export default class RequireSystemAdminRoleMiddleware {
     const user = ctx.auth.user!
 
     if (!user || user.role !== 'system_admin') {
-      return {
-        message: 'Sorry, you do not have permission to perform this action',
-      }
+      return ctx.response.unauthorized({
+        message: 'You are not authorized to access this resource',
+      })
     }
 
     /**

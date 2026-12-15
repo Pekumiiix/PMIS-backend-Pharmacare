@@ -44,6 +44,12 @@ const routes = {
     tokens: [[0,"api"],[0,"v1"],[0,"account"],[0,"profile"],[1,"id"],[0,"reset-password"]],
     types: placeholder as Registry['profile.profile.reset_password']['types'],
   },
+  'audit.export': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/audit-trail/export',
+    tokens: [[0,"api"],[0,"v1"],[0,"audit-trail"],[0,"export"]],
+    types: placeholder as Registry['audit.export']['types'],
+  },
 } as const satisfies Record<string, AdonisEndpoint>
 
 export { routes }

@@ -38,5 +38,19 @@ router
       .as('profile')
       .use(middleware.auth())
       .use(middleware.requireSystemAdminRole())
+
+    router
+      
+        .group(() => {
+        
+        router.get('au
+      dit-trail/ex
+      port', [controllers.Aud
+      it, 'export'])
+      })
+      .prefix('audit')
+      .as('audit')
+      .use(middleware.auth())
+      .use(middleware.requireSystemAdminRole())
   })
   .prefix('/api/v1')

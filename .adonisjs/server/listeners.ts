@@ -3,4 +3,7 @@
  * DO NOT EDIT manually
  */
 
-export const listeners = {}
+export const listeners = {
+  LogSignInEvent: () => import('#listeners/log_sign_in_event'),
+  LogSignOutEvent: () => import('#listeners/log_sign_out_event'),
+}

@@ -8,4 +8,5 @@ export const updateProfileValidator = vine.create({
 export const resetPasswordValidator = vine.create({
   newPassword: password(),
   confirmPassword: vine.string().sameAs('newPassword'),
+  signUserOut: vine.boolean().optional(),
 })

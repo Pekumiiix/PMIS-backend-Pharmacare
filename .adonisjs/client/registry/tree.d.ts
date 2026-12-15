@@ -20,4 +20,7 @@ export interface ApiDefinition {
       resetPassword: typeof routes['profile.profile.reset_password']
     }
   }
+  audit: {
+    export: typeof routes['audit.export']
+  }
 }

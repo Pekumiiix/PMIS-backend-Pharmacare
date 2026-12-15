@@ -5,8 +5,29 @@
  */
 
 import { BaseModel, column } from '@adonisjs/lucid/orm'
+import type { AuditAction } from '#enums/audit_action'
+import type { AuditCategory } from '#enums/audit_category'
 import { DateTime } from 'luxon'
 import type { RoleType } from '#enums/user_roles'
+
+export class AuditTrialSchema extends BaseModel {
+  static $columns = ['action', 'category', 'createdAt', 'details', 'id', 'updatedAt', 'userId'] as const
+  $columns = AuditTrialSchema.$columns
+  @column()
+  declare action: AuditAction
+  @column()
+  declare category: AuditCategory
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column()
+  declare details: string
+  @column({ isPrimary: true })
+  declare id: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: string
+}
 
 export class AuthAccessTokenSchema extends BaseModel {
   static $columns = ['abilities', 'createdAt', 'expiresAt', 'hash', 'id', 'lastUsedAt', 'name', 'tokenableId', 'type', 'updatedAt'] as const
