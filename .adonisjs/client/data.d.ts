@@ -5,16 +5,26 @@
 
 /// <reference path="./manifest.d.ts" />
 import type { InferData, InferVariants } from '@adonisjs/core/types/transformers'
-import type UserTransformer from '#transformers/user_transformer'
 import type AuditTrialTransformer from '#transformers/audit_trial_transformer'
+import type UserTransformer from '#transformers/user_transformer'
+import type DrugTransformer from '#transformers/drug_transformer'
+import type PrescriptionTransformer from '#transformers/prescription_transformer'
 
 export namespace Data {
+  export type AuditTrial = InferData<AuditTrialTransformer>
+  export namespace AuditTrial {
+    export type Variants = InferVariants<AuditTrialTransformer>
+  }
   export type User = InferData<UserTransformer>
   export namespace User {
     export type Variants = InferVariants<UserTransformer>
   }
-  export type AuditTrial = InferData<AuditTrialTransformer>
-  export namespace AuditTrial {
-    export type Variants = InferVariants<AuditTrialTransformer>
+  export type Drug = InferData<DrugTransformer>
+  export namespace Drug {
+    export type Variants = InferVariants<DrugTransformer>
+  }
+  export type Prescription = InferData<PrescriptionTransformer>
+  export namespace Prescription {
+    export type Variants = InferVariants<PrescriptionTransformer>
   }
 }

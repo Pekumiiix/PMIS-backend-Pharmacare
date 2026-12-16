@@ -76,7 +76,9 @@ export default class ProfileController {
       }
     })
 
-    return serialize(UserTransformer.transform(userToUpdate).useVariant('forDetailedView'))
+    return response.ok(
+      serialize(UserTransformer.transform(userToUpdate).useVariant('forDetailedView'))
+    )
   }
 
   async destroy({ auth, params, response }: HttpContext) {

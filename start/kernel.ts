@@ -45,6 +45,9 @@ router.use([
  * the routes or the routes group.
  */
 export const middleware = router.named({
+  role: () => import('#middleware/role_middleware'),
+  requirePharmacistRole: () => import('#middleware/require_pharmacist_role_middleware'),
+  requireStoreManagerRole: () => import('#middleware/require_store_manager_role_middleware'),
   requireSystemAdminRole: () => import('#middleware/require_system_admin_role_middleware'),
   auth: () => import('#middleware/auth_middleware'),
 })

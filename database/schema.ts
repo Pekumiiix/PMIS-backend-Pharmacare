@@ -8,6 +8,8 @@ import { BaseModel, column } from '@adonisjs/lucid/orm'
 import type { AuditAction } from '#enums/audit_action'
 import type { AuditCategory } from '#enums/audit_category'
 import { DateTime } from 'luxon'
+import type { DrugType } from '#enums/drug_type'
+import type { PrescriptionStatus } from '#enums/prescription_status'
 import type { RoleType } from '#enums/user_roles'
 
 export class AuditTrialSchema extends BaseModel {
@@ -52,6 +54,117 @@ export class AuthAccessTokenSchema extends BaseModel {
   declare type: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
+}
+
+export class DrugSchema extends BaseModel {
+  static $columns = ['batchNumber', 'capsuleQuantity', 'createdAt', 'expiryDate', 'fromOrder', 'id', 'name', 'pricePerUnit', 'quantity', 'reorderAt', 'supplier', 'type', 'updatedAt', 'userId'] as const
+  $columns = DrugSchema.$columns
+  @column()
+  declare batchNumber: string
+  @column()
+  declare capsuleQuantity: number
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column.date()
+  declare expiryDate: DateTime
+  @column()
+  declare fromOrder: string | null
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare name: string
+  @column()
+  declare pricePerUnit: number
+  @column()
+  declare quantity: number
+  @column()
+  declare reorderAt: number
+  @column()
+  declare supplier: string
+  @column()
+  declare type: DrugType
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: string
+}
+
+export class PrescriptionDrugSchema extends BaseModel {
+  static $columns = ['createdAt', 'dosage', 'drugId', 'id', 'prescriptionId', 'quantity', 'updatedAt'] as const
+  $columns = PrescriptionDrugSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare dosage: string | null
+  @column()
+  declare drugId: string
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare prescriptionId: string
+  @column()
+  declare quantity: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class PrescriptionSchema extends BaseModel {
+  static $columns = ['createdAt', 'doctorName', 'id', 'patientEmail', 'patientName', 'status', 'updatedAt', 'userId'] as const
+  $columns = PrescriptionSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare doctorName: string
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare patientEmail: string
+  @column()
+  declare patientName: string
+  @column()
+  declare status: PrescriptionStatus
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: string
+}
+
+export class SaleItemSchema extends BaseModel {
+  static $columns = ['createdAt', 'drugId', 'id', 'quantity', 'saleId', 'unitPrice', 'updatedAt'] as const
+  $columns = SaleItemSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column()
+  declare drugId: string
+  @column({ isPrimary: true })
+  declare id: string
+  @column()
+  declare quantity: number
+  @column()
+  declare saleId: number
+  @column()
+  declare unitPrice: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
+export class SaleSchema extends BaseModel {
+  static $columns = ['createdAt', 'id', 'paymentMethod', 'prescriptionId', 'totalAmount', 'updatedAt', 'userId'] as const
+  $columns = SaleSchema.$columns
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare paymentMethod: string
+  @column()
+  declare prescriptionId: string | null
+  @column()
+  declare totalAmount: number
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+  @column()
+  declare userId: string
 }
 
 export class UserSchema extends BaseModel {

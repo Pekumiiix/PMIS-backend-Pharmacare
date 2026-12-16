@@ -37,20 +37,54 @@ router
       .prefix('account')
       .as('profile')
       .use(middleware.auth())
-      .use(middleware.requireSystemAdminRole())
+      .use(middleware.role({ roles: ['system_admin'] }))
 
     router
-      
-        .group(() => {
-        
-        router.get('au
-      dit-trail/ex
-      port', [controllers.Aud
-      it, 'export'])
+      .group(() => {
+        router.get('/', [controllers.Audit, 'index'])
+        router.get('export', [controllers.Audit, 'export'])
       })
       .prefix('audit')
       .as('audit')
       .use(middleware.auth())
-      .use(middleware.requireSystemAdminRole())
+      .use(middleware.role({ roles: ['system_admin'] }))
+
+    router
+      .group(() => {
+        router.post('/', [controllers.Batch, 'store'])
+
+        router.delete(':id', [controllers.Batch, 'destroy'])
+      })
+      .prefix('batch')
+      .as('batch')
+      .use(middleware.auth())
+      .use(middleware.role({ roles: ['store_manager'] }))
+
+    router
+      .group(() => {
+        router.get('/', [controllers.Alert, 'index'])
+      })
+      .prefix('alert')
+      .as('alert')
+      .use(middleware.auth())
+      .use(middleware.role({ roles: ['store_manager'] }))
+
+    router
+      .group(() => {
+        router
+          .group(() => {
+            router.get('/', [controllers.Prescription, 'index'])
+            router.post('/', [controllers.Prescription, 'store'])
+
+            router.get(':id', [controllers.Prescription, 'show'])
+          })
+          .use(middleware.role({ roles: ['pharmacist', 'cashier'] }))
+        router
+          .patch(':id', [controllers.Prescription, 'update'])
+          .use(middleware.role({ roles: ['pharmacist'] }))
+      })
+      .prefix('prescription')
+      .as('prescription')
+      .use(middleware.auth())
   })
   .prefix('/api/v1')

@@ -10,25 +10,45 @@ export type ScannedRoutes = {
     'profile.profile.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'profile.profile.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'profile.profile.reset_password': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
-    'audit.export': { paramsTuple?: []; params?: {} }
+    'audit.audit.index': { paramsTuple?: []; params?: {} }
+    'audit.audit.export': { paramsTuple?: []; params?: {} }
+    'batch.batch.store': { paramsTuple?: []; params?: {} }
+    'batch.batch.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'alert.alert.index': { paramsTuple?: []; params?: {} }
+    'prescription.prescription.index': { paramsTuple?: []; params?: {} }
+    'prescription.prescription.store': { paramsTuple?: []; params?: {} }
+    'prescription.prescription.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'prescription.prescription.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   GET: {
-    'audit.export': { paramsTuple?: []; params?: {} }
+    'audit.audit.index': { paramsTuple?: []; params?: {} }
+    'audit.audit.export': { paramsTuple?: []; params?: {} }
+    'alert.alert.index': { paramsTuple?: []; params?: {} }
+    'prescription.prescription.index': { paramsTuple?: []; params?: {} }
+    'prescription.prescription.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   HEAD: {
-    'audit.export': { paramsTuple?: []; params?: {} }
+    'audit.audit.index': { paramsTuple?: []; params?: {} }
+    'audit.audit.export': { paramsTuple?: []; params?: {} }
+    'alert.alert.index': { paramsTuple?: []; params?: {} }
+    'prescription.prescription.index': { paramsTuple?: []; params?: {} }
+    'prescription.prescription.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   POST: {
     'auth.new_account.store': { paramsTuple?: []; params?: {} }
     'auth.access_tokens.store': { paramsTuple?: []; params?: {} }
     'profile.access_tokens.destroy': { paramsTuple?: []; params?: {} }
     'profile.profile.reset_password': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'batch.batch.store': { paramsTuple?: []; params?: {} }
+    'prescription.prescription.store': { paramsTuple?: []; params?: {} }
   }
   PATCH: {
     'profile.profile.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'prescription.prescription.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   DELETE: {
     'profile.profile.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'batch.batch.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

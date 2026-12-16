@@ -6,6 +6,9 @@ import { type AccessToken, DbAccessTokensProvider } from '@adonisjs/auth/access_
 import { hasMany } from '@adonisjs/lucid/orm'
 import AuditTrial from './audit_trial.ts'
 import type { HasMany } from '@adonisjs/lucid/types/relations'
+import Drug from './drug.ts'
+import Prescription from './prescription.ts'
+import Sale from './sale.ts'
 
 export default class User extends compose(UserSchema, withAuthFinder(hash)) {
   static accessTokens = DbAccessTokensProvider.forModel(User)
@@ -13,6 +16,15 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
 
   @hasMany(() => AuditTrial)
   declare auditTrials: HasMany<typeof AuditTrial>
+
+  @hasMany(() => Drug)
+  declare drugs: HasMany<typeof Drug>
+
+  @hasMany(() => Prescription)
+  declare prescriptions: HasMany<typeof Prescription>
+
+  @hasMany(() => Sale)
+  declare sales: HasMany<typeof Sale>
 
   get initials() {
     const [first, last] = this.fullName ? this.fullName.split(' ') : this.username

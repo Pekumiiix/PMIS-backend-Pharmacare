@@ -86,9 +86,22 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/profile_controller').default['resetPassword']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
-  'audit.export': {
+  'audit.audit.index': {
     methods: ["GET","HEAD"]
-    pattern: '/api/v1/audit-trail/export'
+    pattern: '/api/v1/audit'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: ExtractQueryForGet<InferInput<(typeof import('#validators/audit_trial').auditTrialValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/audit_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/audit_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/audit_controller').default['index']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'audit.audit.export': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/audit/export'
     types: {
       body: {}
       paramsTuple: []
@@ -97,6 +110,97 @@ export interface Registry {
       response: ExtractResponse<Awaited<ReturnType<import('#controllers/audit_controller').default['export']>>>
       errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/audit_controller').default['export']>>>
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/audit_controller').default['export']>>>
+    }
+  }
+  'batch.batch.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/batch'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/batch').newBatchValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/batch').newBatchValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/batch_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/batch_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/batch_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'batch.batch.destroy': {
+    methods: ["DELETE"]
+    pattern: '/api/v1/batch/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/batch_controller').default['destroy']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/batch_controller').default['destroy']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/batch_controller').default['destroy']>>>
+    }
+  }
+  'alert.alert.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/alert'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/alert_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/alert_controller').default['index']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/alert_controller').default['index']>>>
+    }
+  }
+  'prescription.prescription.index': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/prescription'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/prescription_controller').default['index']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/prescription_controller').default['index']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/prescription_controller').default['index']>>>
+    }
+  }
+  'prescription.prescription.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/prescription'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/prescription').storePrescriptionValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/prescription').storePrescriptionValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/prescription_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/prescription_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/prescription_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
+  'prescription.prescription.show': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/prescription/:id'
+    types: {
+      body: {}
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/prescription_controller').default['show']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/prescription_controller').default['show']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/prescription_controller').default['show']>>>
+    }
+  }
+  'prescription.prescription.update': {
+    methods: ["PATCH"]
+    pattern: '/api/v1/prescription/:id'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/prescription').updatePrescriptionValidator)>>
+      paramsTuple: [ParamValue]
+      params: { id: ParamValue }
+      query: ExtractQuery<InferInput<(typeof import('#validators/prescription').updatePrescriptionValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/prescription_controller').default['update']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/prescription_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/prescription_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
 }

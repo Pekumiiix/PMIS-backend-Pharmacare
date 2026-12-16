@@ -5,7 +5,12 @@
 
 export const controllers = {
   AccessTokens: () => import('#controllers/access_tokens_controller'),
+  Audit: () => import('#controllers/audit_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
   Profile: () => import('#controllers/profile_controller'),
-  Audit: () => import('#controllers/audit_controller'),
+  Batch: () => import('#controllers/batch_controller'),
+  Drug: () => import('#controllers/drug_controller'),
+  Alert: () => import('#controllers/alert_controller'),
+  Prescription: () => import('#controllers/prescription_controller'),
+  Sale: () => import('#controllers/sale_controller'),
 }

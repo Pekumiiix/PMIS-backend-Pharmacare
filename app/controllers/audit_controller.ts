@@ -6,8 +6,9 @@ import { DateTime } from 'luxon'
 import { format } from 'fast-csv'
 import { auditTrialValidator } from '#validators/audit_trial'
 import AuditTrialTransformer from '#transformers/audit_trial_transformer'
+
 export default class AuditController {
-  async index({ request, serialize }: HttpContext) {
+  async index({ request, serialize, response }: HttpContext) {
     const { page } = await request.validateUsing(auditTrialValidator, { data: request.qs() })
 
     const logs = await AuditTrial.query()
@@ -18,7 +19,7 @@ export default class AuditController {
     const data = logs.all()
     const metadata = logs.getMeta()
 
-    return serialize(AuditTrialTransformer.paginate(data, metadata))
+    return response.ok(serialize(AuditTrialTransformer.paginate(data, metadata)))
   }
 
   async export({ response }: HttpContext) {

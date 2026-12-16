@@ -25,5 +25,32 @@ export default {
         },
       },
     },
+    drugs: {
+      columns: {
+        type: {
+          decorators: [{ name: '@column' }],
+          tsType: 'DrugType',
+          imports: [{ source: '#enums/drug_type', typeImports: ['DrugType'] }],
+        },
+      },
+    },
+    prescriptions: {
+      columns: {
+        status: {
+          decorators: [{ name: '@column' }],
+          tsType: 'PrescriptionStatus',
+          imports: [{ source: '#enums/prescription_status', typeImports: ['PrescriptionStatus'] }],
+        },
+      },
+    },
+    sales: {
+      columns: {
+        paymentMethod: {
+          decorators: [{ name: '@column' }],
+          tsType: 'PaymentMethod',
+          imports: [{ source: '#enums/payment_method', typeImports: ['PaymentMethod'] }],
+        },
+      },
+    },
   },
 } satisfies SchemaRules

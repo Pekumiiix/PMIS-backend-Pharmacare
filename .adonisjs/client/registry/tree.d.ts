@@ -21,6 +21,28 @@ export interface ApiDefinition {
     }
   }
   audit: {
-    export: typeof routes['audit.export']
+    audit: {
+      index: typeof routes['audit.audit.index']
+      export: typeof routes['audit.audit.export']
+    }
+  }
+  batch: {
+    batch: {
+      store: typeof routes['batch.batch.store']
+      destroy: typeof routes['batch.batch.destroy']
+    }
+  }
+  alert: {
+    alert: {
+      index: typeof routes['alert.alert.index']
+    }
+  }
+  prescription: {
+    prescription: {
+      index: typeof routes['prescription.prescription.index']
+      store: typeof routes['prescription.prescription.store']
+      show: typeof routes['prescription.prescription.show']
+      update: typeof routes['prescription.prescription.update']
+    }
   }
 }
