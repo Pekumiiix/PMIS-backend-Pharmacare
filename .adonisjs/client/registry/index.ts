@@ -98,6 +98,18 @@ const routes = {
     tokens: [[0,"api"],[0,"v1"],[0,"prescription"],[1,"id"]],
     types: placeholder as Registry['prescription.prescription.update']['types'],
   },
+  'daily-report.daily_report.summary': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/daily-report',
+    tokens: [[0,"api"],[0,"v1"],[0,"daily-report"]],
+    types: placeholder as Registry['daily-report.daily_report.summary']['types'],
+  },
+  'sale.sale.store': {
+    methods: ["POST"],
+    pattern: '/api/v1/sale',
+    tokens: [[0,"api"],[0,"v1"],[0,"sale"]],
+    types: placeholder as Registry['sale.sale.store']['types'],
+  },
 } as const satisfies Record<string, AdonisEndpoint>
 
 export { routes }

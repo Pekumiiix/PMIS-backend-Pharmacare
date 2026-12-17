@@ -45,4 +45,14 @@ export interface ApiDefinition {
       update: typeof routes['prescription.prescription.update']
     }
   }
+  dailyReport: {
+    dailyReport: {
+      summary: typeof routes['daily-report.daily_report.summary']
+    }
+  }
+  sale: {
+    sale: {
+      store: typeof routes['sale.sale.store']
+    }
+  }
 }

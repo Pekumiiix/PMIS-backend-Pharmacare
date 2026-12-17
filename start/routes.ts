@@ -86,5 +86,23 @@ router
       .prefix('prescription')
       .as('prescription')
       .use(middleware.auth())
+
+    router
+      .group(() => {
+        router.get('/', [controllers.DailyReport, 'summary'])
+      })
+      .prefix('daily-report')
+      .as('daily-report')
+      .use(middleware.auth())
+      .use(middleware.role({ roles: ['store_manager'] }))
+
+    router
+      .group(() => {
+        router.post('/', [controllers.Sale, 'store'])
+      })
+      .prefix('sale')
+      .as('sale')
+      .use(middleware.auth())
+      .use(middleware.role({ roles: ['cashier'] }))
   })
   .prefix('/api/v1')

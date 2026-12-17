@@ -203,6 +203,32 @@ export interface Registry {
       rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/prescription_controller').default['update']>>> | { status: 422; response: { errors: SimpleError[] } }
     }
   }
+  'daily-report.daily_report.summary': {
+    methods: ["GET","HEAD"]
+    pattern: '/api/v1/daily-report'
+    types: {
+      body: {}
+      paramsTuple: []
+      params: {}
+      query: {}
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/daily_report_controller').default['summary']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/daily_report_controller').default['summary']>>>
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/daily_report_controller').default['summary']>>>
+    }
+  }
+  'sale.sale.store': {
+    methods: ["POST"]
+    pattern: '/api/v1/sale'
+    types: {
+      body: ExtractBody<InferInput<(typeof import('#validators/sale').storeSaleValidator)>>
+      paramsTuple: []
+      params: {}
+      query: ExtractQuery<InferInput<(typeof import('#validators/sale').storeSaleValidator)>>
+      response: ExtractResponse<Awaited<ReturnType<import('#controllers/sale_controller').default['store']>>>
+      errorResponse: ExtractErrorResponse<Awaited<ReturnType<import('#controllers/sale_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+      rawResponse: ExtractRawResponse<Awaited<ReturnType<import('#controllers/sale_controller').default['store']>>> | { status: 422; response: { errors: SimpleError[] } }
+    }
+  }
 }
 
 export namespace Route {

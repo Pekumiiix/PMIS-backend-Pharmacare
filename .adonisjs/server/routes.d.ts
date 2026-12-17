@@ -19,6 +19,8 @@ export type ScannedRoutes = {
     'prescription.prescription.store': { paramsTuple?: []; params?: {} }
     'prescription.prescription.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'prescription.prescription.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'daily-report.daily_report.summary': { paramsTuple?: []; params?: {} }
+    'sale.sale.store': { paramsTuple?: []; params?: {} }
   }
   GET: {
     'audit.audit.index': { paramsTuple?: []; params?: {} }
@@ -26,6 +28,7 @@ export type ScannedRoutes = {
     'alert.alert.index': { paramsTuple?: []; params?: {} }
     'prescription.prescription.index': { paramsTuple?: []; params?: {} }
     'prescription.prescription.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'daily-report.daily_report.summary': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'audit.audit.index': { paramsTuple?: []; params?: {} }
@@ -33,6 +36,7 @@ export type ScannedRoutes = {
     'alert.alert.index': { paramsTuple?: []; params?: {} }
     'prescription.prescription.index': { paramsTuple?: []; params?: {} }
     'prescription.prescription.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'daily-report.daily_report.summary': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'auth.new_account.store': { paramsTuple?: []; params?: {} }
@@ -41,6 +45,7 @@ export type ScannedRoutes = {
     'profile.profile.reset_password': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'batch.batch.store': { paramsTuple?: []; params?: {} }
     'prescription.prescription.store': { paramsTuple?: []; params?: {} }
+    'sale.sale.store': { paramsTuple?: []; params?: {} }
   }
   PATCH: {
     'profile.profile.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
