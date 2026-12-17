@@ -3,9 +3,17 @@ import UserTransformer from '#transformers/user_transformer'
 import { resetPasswordValidator, updateProfileValidator } from '#validators/profile'
 import type { HttpContext } from '@adonisjs/core/http'
 import db from '@adonisjs/lucid/services/db'
-export default class ProfileController {
+
+export default class UserController {
+  async index({ serialize, response }: HttpContext) {
+    const users = await User.query()
+
+    return response.ok(serialize(UserTransformer.transform(users).useVariant('forDetailedView')))
+  }
+
   async resetPassword({ auth, request, params, response }: HttpContext) {
     const user = auth.user!
+
     const userId = params.id
 
     if (user.id === userId) {

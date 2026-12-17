@@ -6,10 +6,11 @@ export type ScannedRoutes = {
   ALL: {
     'auth.new_account.store': { paramsTuple?: []; params?: {} }
     'auth.access_tokens.store': { paramsTuple?: []; params?: {} }
-    'profile.access_tokens.destroy': { paramsTuple?: []; params?: {} }
-    'profile.profile.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
-    'profile.profile.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
-    'profile.profile.reset_password': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'account.access_tokens.destroy': { paramsTuple?: []; params?: {} }
+    'user.user.index': { paramsTuple?: []; params?: {} }
+    'user.user.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'user.user.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'user.user.reset_password': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'audit.audit.index': { paramsTuple?: []; params?: {} }
     'audit.audit.export': { paramsTuple?: []; params?: {} }
     'batch.batch.store': { paramsTuple?: []; params?: {} }
@@ -23,6 +24,7 @@ export type ScannedRoutes = {
     'sale.sale.store': { paramsTuple?: []; params?: {} }
   }
   GET: {
+    'user.user.index': { paramsTuple?: []; params?: {} }
     'audit.audit.index': { paramsTuple?: []; params?: {} }
     'audit.audit.export': { paramsTuple?: []; params?: {} }
     'alert.alert.index': { paramsTuple?: []; params?: {} }
@@ -31,6 +33,7 @@ export type ScannedRoutes = {
     'daily-report.daily_report.summary': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
+    'user.user.index': { paramsTuple?: []; params?: {} }
     'audit.audit.index': { paramsTuple?: []; params?: {} }
     'audit.audit.export': { paramsTuple?: []; params?: {} }
     'alert.alert.index': { paramsTuple?: []; params?: {} }
@@ -41,18 +44,18 @@ export type ScannedRoutes = {
   POST: {
     'auth.new_account.store': { paramsTuple?: []; params?: {} }
     'auth.access_tokens.store': { paramsTuple?: []; params?: {} }
-    'profile.access_tokens.destroy': { paramsTuple?: []; params?: {} }
-    'profile.profile.reset_password': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'account.access_tokens.destroy': { paramsTuple?: []; params?: {} }
+    'user.user.reset_password': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'batch.batch.store': { paramsTuple?: []; params?: {} }
     'prescription.prescription.store': { paramsTuple?: []; params?: {} }
     'sale.sale.store': { paramsTuple?: []; params?: {} }
   }
   PATCH: {
-    'profile.profile.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'user.user.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'prescription.prescription.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   DELETE: {
-    'profile.profile.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'user.user.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'batch.batch.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }

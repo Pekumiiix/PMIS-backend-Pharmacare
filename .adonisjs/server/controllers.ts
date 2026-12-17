@@ -11,7 +11,7 @@ export const controllers = {
   Drug: () => import('#controllers/drug_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
   Prescription: () => import('#controllers/prescription_controller'),
-  Profile: () => import('#controllers/profile_controller'),
   Sale: () => import('#controllers/sale_controller'),
   DailyReport: () => import('#controllers/daily_report_controller'),
+  User: () => import('#controllers/user_controller'),
 }

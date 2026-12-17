@@ -16,33 +16,39 @@ const routes = {
   },
   'auth.access_tokens.store': {
     methods: ["POST"],
-    pattern: '/api/v1/auth/login',
-    tokens: [[0,"api"],[0,"v1"],[0,"auth"],[0,"login"]],
+    pattern: '/api/v1/auth/sign-in',
+    tokens: [[0,"api"],[0,"v1"],[0,"auth"],[0,"sign-in"]],
     types: placeholder as Registry['auth.access_tokens.store']['types'],
   },
-  'profile.access_tokens.destroy': {
+  'account.access_tokens.destroy': {
     methods: ["POST"],
-    pattern: '/api/v1/account/logout',
-    tokens: [[0,"api"],[0,"v1"],[0,"account"],[0,"logout"]],
-    types: placeholder as Registry['profile.access_tokens.destroy']['types'],
+    pattern: '/api/v1/account/sign-out',
+    tokens: [[0,"api"],[0,"v1"],[0,"account"],[0,"sign-out"]],
+    types: placeholder as Registry['account.access_tokens.destroy']['types'],
   },
-  'profile.profile.update': {
+  'user.user.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/users',
+    tokens: [[0,"api"],[0,"v1"],[0,"users"]],
+    types: placeholder as Registry['user.user.index']['types'],
+  },
+  'user.user.update': {
     methods: ["PATCH"],
-    pattern: '/api/v1/account/profile/:id',
-    tokens: [[0,"api"],[0,"v1"],[0,"account"],[0,"profile"],[1,"id"]],
-    types: placeholder as Registry['profile.profile.update']['types'],
+    pattern: '/api/v1/users/:id',
+    tokens: [[0,"api"],[0,"v1"],[0,"users"],[1,"id"]],
+    types: placeholder as Registry['user.user.update']['types'],
   },
-  'profile.profile.destroy': {
+  'user.user.destroy': {
     methods: ["DELETE"],
-    pattern: '/api/v1/account/profile/:id',
-    tokens: [[0,"api"],[0,"v1"],[0,"account"],[0,"profile"],[1,"id"]],
-    types: placeholder as Registry['profile.profile.destroy']['types'],
+    pattern: '/api/v1/users/:id',
+    tokens: [[0,"api"],[0,"v1"],[0,"users"],[1,"id"]],
+    types: placeholder as Registry['user.user.destroy']['types'],
   },
-  'profile.profile.reset_password': {
+  'user.user.reset_password': {
     methods: ["POST"],
-    pattern: '/api/v1/account/profile/:id/reset-password',
-    tokens: [[0,"api"],[0,"v1"],[0,"account"],[0,"profile"],[1,"id"],[0,"reset-password"]],
-    types: placeholder as Registry['profile.profile.reset_password']['types'],
+    pattern: '/api/v1/users/:id/reset-password',
+    tokens: [[0,"api"],[0,"v1"],[0,"users"],[1,"id"],[0,"reset-password"]],
+    types: placeholder as Registry['user.user.reset_password']['types'],
   },
   'audit.audit.index': {
     methods: ["GET","HEAD"],

@@ -20,24 +20,29 @@ router
     router
       .group(() => {
         router.post('signup', [controllers.NewAccount, 'store'])
-        router.post('login', [controllers.AccessTokens, 'store'])
+        router.post('sign-in', [controllers.AccessTokens, 'store'])
       })
       .prefix('auth')
       .as('auth')
 
     router
       .group(() => {
-        router.post('logout', [controllers.AccessTokens, 'destroy'])
-
-        router.patch('profile/:id', [controllers.Profile, 'update'])
-        router.delete('profile/:id', [controllers.Profile, 'destroy'])
-
-        router.post('profile/:id/reset-password', [controllers.Profile, 'resetPassword'])
+        router.post('sign-out', [controllers.AccessTokens, 'destroy'])
       })
       .prefix('account')
-      .as('profile')
+      .as('account')
       .use(middleware.auth())
-      .use(middleware.role({ roles: ['system_admin'] }))
+
+    router
+      .group(() => {
+        router.get('/', [controllers.User, 'index'])
+        router.patch(':id', [controllers.User, 'update'])
+        router.delete(':id', [controllers.User, 'destroy'])
+        router.post(':id/reset-password', [controllers.User, 'resetPassword'])
+      })
+      .prefix('users')
+      .as('user')
+      .use([middleware.auth(), middleware.role({ roles: ['system_admin'] })])
 
     router
       .group(() => {

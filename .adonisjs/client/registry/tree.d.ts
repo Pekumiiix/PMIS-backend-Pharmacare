@@ -10,14 +10,17 @@ export interface ApiDefinition {
       store: typeof routes['auth.access_tokens.store']
     }
   }
-  profile: {
+  account: {
     accessTokens: {
-      destroy: typeof routes['profile.access_tokens.destroy']
+      destroy: typeof routes['account.access_tokens.destroy']
     }
-    profile: {
-      update: typeof routes['profile.profile.update']
-      destroy: typeof routes['profile.profile.destroy']
-      resetPassword: typeof routes['profile.profile.reset_password']
+  }
+  user: {
+    user: {
+      index: typeof routes['user.user.index']
+      update: typeof routes['user.user.update']
+      destroy: typeof routes['user.user.destroy']
+      resetPassword: typeof routes['user.user.reset_password']
     }
   }
   audit: {
