@@ -68,7 +68,7 @@ export default class DailyReportController {
         .select(
           db.raw('EXTRACT(HOUR FROM created_at)::int as hour'),
           db.raw('COALESCE(SUM(total_amount), 0)::int as takings'),
-          db.raw('COUNT(*)::int as sales_count')
+          db.raw('COUNT(*)::int as salesCount')
         )
         .groupByRaw('EXTRACT(HOUR FROM created_at)')
         .orderBy('hour', 'asc'),
@@ -98,7 +98,7 @@ export default class DailyReportController {
           'users.id',
           'users.full_name as name',
           'users.role',
-          db.raw('COUNT(sales.id)::int as sales_count'),
+          db.raw('COUNT(sales.id)::int as salesCount'),
           db.raw('COALESCE(SUM(sales.total_amount), 0)::int as takings')
         )
         .groupBy('users.id', 'users.full_name', 'users.role')

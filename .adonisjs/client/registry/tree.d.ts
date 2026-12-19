@@ -12,6 +12,7 @@ export interface ApiDefinition {
   }
   account: {
     accessTokens: {
+      index: typeof routes['account.access_tokens.index']
       destroy: typeof routes['account.access_tokens.destroy']
     }
   }

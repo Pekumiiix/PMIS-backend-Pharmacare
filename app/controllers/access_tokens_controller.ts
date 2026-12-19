@@ -5,6 +5,12 @@ import UserTransformer from '#transformers/user_transformer'
 import { events } from '#generated/events'
 
 export default class AccessTokensController {
+  async index({ auth, response, serialize }: HttpContext) {
+    const user = auth.user!
+
+    return response.ok(serialize(UserTransformer.transform(user)))
+  }
+
   async store({ request, serialize, response }: HttpContext) {
     const { username, password } = await request.validateUsing(loginValidator)
 

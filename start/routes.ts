@@ -27,6 +27,7 @@ router
 
     router
       .group(() => {
+        router.get('/', [controllers.AccessTokens, 'index'])
         router.post('sign-out', [controllers.AccessTokens, 'destroy'])
       })
       .prefix('account')

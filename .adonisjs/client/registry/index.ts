@@ -20,6 +20,12 @@ const routes = {
     tokens: [[0,"api"],[0,"v1"],[0,"auth"],[0,"sign-in"]],
     types: placeholder as Registry['auth.access_tokens.store']['types'],
   },
+  'account.access_tokens.index': {
+    methods: ["GET","HEAD"],
+    pattern: '/api/v1/account',
+    tokens: [[0,"api"],[0,"v1"],[0,"account"]],
+    types: placeholder as Registry['account.access_tokens.index']['types'],
+  },
   'account.access_tokens.destroy': {
     methods: ["POST"],
     pattern: '/api/v1/account/sign-out',

@@ -16,8 +16,8 @@ export default class PrescriptionController {
 
     return response.ok(
       serialize({
-        pendingPrescriptions,
-        checkedPrescriptions,
+        pendingPrescriptions: PrescriptionTransformer.transform(pendingPrescriptions),
+        checkedPrescriptions: PrescriptionTransformer.transform(checkedPrescriptions),
       })
     )
   }

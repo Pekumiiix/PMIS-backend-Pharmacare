@@ -6,6 +6,7 @@ export type ScannedRoutes = {
   ALL: {
     'auth.new_account.store': { paramsTuple?: []; params?: {} }
     'auth.access_tokens.store': { paramsTuple?: []; params?: {} }
+    'account.access_tokens.index': { paramsTuple?: []; params?: {} }
     'account.access_tokens.destroy': { paramsTuple?: []; params?: {} }
     'user.user.index': { paramsTuple?: []; params?: {} }
     'user.user.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -24,6 +25,7 @@ export type ScannedRoutes = {
     'sale.sale.store': { paramsTuple?: []; params?: {} }
   }
   GET: {
+    'account.access_tokens.index': { paramsTuple?: []; params?: {} }
     'user.user.index': { paramsTuple?: []; params?: {} }
     'audit.audit.index': { paramsTuple?: []; params?: {} }
     'audit.audit.export': { paramsTuple?: []; params?: {} }
@@ -33,6 +35,7 @@ export type ScannedRoutes = {
     'daily-report.daily_report.summary': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
+    'account.access_tokens.index': { paramsTuple?: []; params?: {} }
     'user.user.index': { paramsTuple?: []; params?: {} }
     'audit.audit.index': { paramsTuple?: []; params?: {} }
     'audit.audit.export': { paramsTuple?: []; params?: {} }
