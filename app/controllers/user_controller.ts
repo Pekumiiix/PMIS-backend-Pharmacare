@@ -8,7 +8,9 @@ export default class UserController {
   async index({ serialize, response }: HttpContext) {
     const users = await User.query()
 
-    return response.ok(serialize(UserTransformer.transform(users).useVariant('forDetailedView')))
+    return response.ok(await serialize({
+      users: UserTransformer.transform(users).useVariant('forDetailedView'),
+    }))
   }
 
   async resetPassword({ auth, request, params, response }: HttpContext) {

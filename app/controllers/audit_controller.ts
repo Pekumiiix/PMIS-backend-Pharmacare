@@ -1,5 +1,3 @@
-// import type { HttpContext } from '@adonisjs/core/http'
-
 import AuditTrial from '#models/audit_trial'
 import { type HttpContext } from '@adonisjs/http-server'
 import { DateTime } from 'luxon'
@@ -9,17 +7,20 @@ import AuditTrialTransformer from '#transformers/audit_trial_transformer'
 
 export default class AuditController {
   async index({ request, serialize, response }: HttpContext) {
-    const { page } = await request.validateUsing(auditTrialValidator, { data: request.qs() })
+    const { page, filter } = await request.validateUsing(auditTrialValidator, { data: request.qs() })
 
-    const logs = await AuditTrial.query()
-      .orderBy('created_at', 'desc')
-      .preload('user')
-      .paginate(page || 1, 100)
+    const query = AuditTrial.query().orderBy('created_at', 'desc').preload('user')
+
+    if (filter) {
+      query.where('category', filter)
+    }
+
+    const logs = await query.paginate(page || 1, 100)
 
     const data = logs.all()
     const metadata = logs.getMeta()
 
-    return response.ok(serialize(AuditTrialTransformer.paginate(data, metadata)))
+    return response.ok(await serialize(AuditTrialTransformer.paginate(data, metadata)))
   }
 
   async export({ response }: HttpContext) {

@@ -8,7 +8,7 @@ export default class AccessTokensController {
   async index({ auth, response, serialize }: HttpContext) {
     const user = auth.user!
 
-    return response.ok(serialize(UserTransformer.transform(user)))
+    return response.ok(await serialize(UserTransformer.transform(user)))
   }
 
   async store({ request, serialize, response }: HttpContext) {
@@ -20,7 +20,7 @@ export default class AccessTokensController {
     events.UserSignedIn.dispatch(user)
 
     return response.ok(
-      serialize({
+      await serialize({
         user: UserTransformer.transform(user),
         token: token.value!.release(),
       })
