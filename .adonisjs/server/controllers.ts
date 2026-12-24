@@ -10,7 +10,6 @@ export const controllers = {
   Batch: () => import('#controllers/batch_controller'),
   DailyReport: () => import('#controllers/daily_report_controller'),
   Drug: () => import('#controllers/drug_controller'),
-  NewAccount: () => import('#controllers/new_account_controller'),
   Prescription: () => import('#controllers/prescription_controller'),
   Sale: () => import('#controllers/sale_controller'),
   User: () => import('#controllers/user_controller'),

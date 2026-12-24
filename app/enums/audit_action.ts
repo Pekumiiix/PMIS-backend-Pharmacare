@@ -11,6 +11,7 @@ export const AUDIT_ACTIONS = [
   'user_deactivated',
   'user_activated',
   'user_deleted',
+  'user_created',
   'prescription_rejected',
   'scheduled_backup',
   'password_reset',

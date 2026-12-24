@@ -8,12 +8,6 @@ export type { Route, Path } from './schema.d.ts'
 const placeholder: any = {}
 
 const routes = {
-  'auth.new_account.store': {
-    methods: ["POST"],
-    pattern: '/api/v1/auth/signup',
-    tokens: [[0,"api"],[0,"v1"],[0,"auth"],[0,"signup"]],
-    types: placeholder as Registry['auth.new_account.store']['types'],
-  },
   'auth.access_tokens.store': {
     methods: ["POST"],
     pattern: '/api/v1/auth/sign-in',
@@ -37,6 +31,12 @@ const routes = {
     pattern: '/api/v1/users',
     tokens: [[0,"api"],[0,"v1"],[0,"users"]],
     types: placeholder as Registry['user.user.index']['types'],
+  },
+  'user.user.store': {
+    methods: ["POST"],
+    pattern: '/api/v1/users',
+    tokens: [[0,"api"],[0,"v1"],[0,"users"]],
+    types: placeholder as Registry['user.user.store']['types'],
   },
   'user.user.update': {
     methods: ["PATCH"],

@@ -3,9 +3,6 @@ import type { routes } from './index.ts'
 
 export interface ApiDefinition {
   auth: {
-    newAccount: {
-      store: typeof routes['auth.new_account.store']
-    }
     accessTokens: {
       store: typeof routes['auth.access_tokens.store']
     }
@@ -19,6 +16,7 @@ export interface ApiDefinition {
   user: {
     user: {
       index: typeof routes['user.user.index']
+      store: typeof routes['user.user.store']
       update: typeof routes['user.user.update']
       destroy: typeof routes['user.user.destroy']
       resetPassword: typeof routes['user.user.reset_password']

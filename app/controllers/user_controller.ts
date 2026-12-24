@@ -1,6 +1,7 @@
 import User from '#models/user'
 import UserTransformer from '#transformers/user_transformer'
 import { resetPasswordValidator, updateProfileValidator } from '#validators/profile'
+import { signupValidator } from '#validators/user'
 import type { HttpContext } from '@adonisjs/core/http'
 import db from '@adonisjs/lucid/services/db'
 
@@ -8,9 +9,29 @@ export default class UserController {
   async index({ serialize, response }: HttpContext) {
     const users = await User.query()
 
-    return response.ok(await serialize({
-      users: UserTransformer.transform(users).useVariant('forDetailedView'),
-    }))
+    return response.ok(
+      await serialize({
+        users: UserTransformer.transform(users).useVariant('forDetailedView'),
+      })
+    )
+  }
+
+  async store({ request, response, auth }: HttpContext) {
+    const user = auth.user!
+
+    const { fullName, username, password, role } = await request.validateUsing(signupValidator)
+
+    await User.create({ fullName, username, password, role })
+
+    await user.related('auditTrials').create({
+      action: 'user_created',
+      details: `User ${username} (${role}) was created`,
+      category: 'user',
+    })
+
+    return response.created({
+      message: 'Account created successfully',
+    })
   }
 
   async resetPassword({ auth, request, params, response }: HttpContext) {
@@ -87,7 +108,7 @@ export default class UserController {
     })
 
     return response.ok(
-      serialize(UserTransformer.transform(userToUpdate).useVariant('forDetailedView'))
+      await serialize(UserTransformer.transform(userToUpdate).useVariant('forDetailedView'))
     )
   }
 

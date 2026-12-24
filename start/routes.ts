@@ -19,7 +19,6 @@ router
   .group(() => {
     router
       .group(() => {
-        router.post('signup', [controllers.NewAccount, 'store'])
         router.post('sign-in', [controllers.AccessTokens, 'store'])
       })
       .prefix('auth')
@@ -37,6 +36,7 @@ router
     router
       .group(() => {
         router.get('/', [controllers.User, 'index'])
+        router.post('/', [controllers.User, 'store'])
         router.patch(':id', [controllers.User, 'update'])
         router.delete(':id', [controllers.User, 'destroy'])
         router.post(':id/reset-password', [controllers.User, 'resetPassword'])

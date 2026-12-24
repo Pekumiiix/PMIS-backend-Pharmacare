@@ -4,11 +4,11 @@ type ParamValue = string | number | bigint | boolean
 
 export type ScannedRoutes = {
   ALL: {
-    'auth.new_account.store': { paramsTuple?: []; params?: {} }
     'auth.access_tokens.store': { paramsTuple?: []; params?: {} }
     'account.access_tokens.index': { paramsTuple?: []; params?: {} }
     'account.access_tokens.destroy': { paramsTuple?: []; params?: {} }
     'user.user.index': { paramsTuple?: []; params?: {} }
+    'user.user.store': { paramsTuple?: []; params?: {} }
     'user.user.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'user.user.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'user.user.reset_password': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -45,9 +45,9 @@ export type ScannedRoutes = {
     'daily-report.daily_report.summary': { paramsTuple?: []; params?: {} }
   }
   POST: {
-    'auth.new_account.store': { paramsTuple?: []; params?: {} }
     'auth.access_tokens.store': { paramsTuple?: []; params?: {} }
     'account.access_tokens.destroy': { paramsTuple?: []; params?: {} }
+    'user.user.store': { paramsTuple?: []; params?: {} }
     'user.user.reset_password': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'batch.batch.store': { paramsTuple?: []; params?: {} }
     'prescription.prescription.store': { paramsTuple?: []; params?: {} }
